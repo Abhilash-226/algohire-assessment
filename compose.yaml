@@ -1,0 +1,105 @@
+name: parikshahub
+x-env: &env
+  COMPOSE_MODE: "1"
+  DATABASE_URL: postgres://postgres:local-only@db/postgres
+  REDIS_URL: redis://redis:6379
+  S3_URL: http://storage:9000
+  MINIO_ROOT_USER: localboard
+  MINIO_ROOT_PASSWORD: local-demo-only
+  BASE: http://gateway:3000
+x-node: &node
+  image: parikshahub-local:dev
+  pull_policy: never
+  restart: unless-stopped
+  environment: *env
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    storage: {condition: service_started}
+services:
+  db:
+    image: postgres:17-alpine
+    environment: {POSTGRES_PASSWORD: local-only}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 2s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes","--appendfsync","always"]
+    volumes: ["streams:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 2s
+      retries: 30
+  storage:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: ["server","/data"]
+    environment:
+      MINIO_ROOT_USER: localboard
+      MINIO_ROOT_PASSWORD: local-demo-only
+    volumes: ["objects:/data"]
+  gateway:
+    build: .
+    <<: *node
+    ports: ["127.0.0.1:5173:3000"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 4s
+      timeout: 8s
+      retries: 45
+  intake:
+    <<: *node
+    command: ["node","src/server.ts","intake"]
+  exam:
+    <<: *node
+    command: ["node","src/server.ts","exam"]
+  grading:
+    <<: *node
+    command: ["node","src/server.ts","grading"]
+  results:
+    <<: *node
+    command: ["node","src/server.ts","results"]
+  notify:
+    <<: *node
+    command: ["node","src/server.ts","notify"]
+  sim:
+    <<: *node
+    command: ["node","src/server.ts","sim"]
+  cards:
+    <<: *node
+    command: ["node","src/server.ts","cards"]
+  urgent:
+    <<: *node
+    command: ["node","src/server.ts","urgent"]
+  allocation:
+    <<: *node
+    command: ["node","src/server.ts","allocation"]
+  scan:
+    <<: *node
+    command: ["node","src/server.ts","scan"]
+  score:
+    <<: *node
+    command: ["node","src/server.ts","score"]
+  delivery:
+    <<: *node
+    command: ["node","src/server.ts","delivery"]
+  seed:
+    image: parikshahub-local:dev
+    environment: *env
+    depends_on: {gateway: {condition: service_healthy}}
+    command: ["node","src/run.ts","seed"]
+  tools:
+    image: parikshahub-local:dev
+    environment: *env
+    profiles: ["tools"]
+    entrypoint: ["node","src/run.ts"]
+  tests:
+    image: parikshahub-local:dev
+    profiles: ["tools"]
+    command: ["npm","test"]
+volumes:
+  pg:
+  streams:
+  objects:

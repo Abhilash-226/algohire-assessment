@@ -1,0 +1,1330 @@
+openapi: 3.0.3
+info:
+  title: ParikshaHub local demo
+  version: 1.0.0
+  description: Synthetic operator API. A run is an isolated exam. Read state while
+    asynchronous jobs finish.
+servers:
+- url: http://localhost:5173
+components:
+  securitySchemes:
+    demo:
+      type: http
+      scheme: bearer
+security:
+- demo: []
+paths:
+  /api/intake/{run}/state:
+    get:
+      summary: Inspect synthetic state for one run
+      tags:
+      - intake
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/intake/{run}/trace:
+    get:
+      summary: Inspect outgoing events and schema versions
+      tags:
+      - intake
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/exam/{run}/state:
+    get:
+      summary: Inspect synthetic state for one run
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/exam/{run}/trace:
+    get:
+      summary: Inspect outgoing events and schema versions
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/grading/{run}/state:
+    get:
+      summary: Inspect synthetic state for one run
+      tags:
+      - grading
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/grading/{run}/trace:
+    get:
+      summary: Inspect outgoing events and schema versions
+      tags:
+      - grading
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/results/{run}/state:
+    get:
+      summary: Inspect synthetic state for one run
+      tags:
+      - results
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/results/{run}/trace:
+    get:
+      summary: Inspect outgoing events and schema versions
+      tags:
+      - results
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/notify/{run}/state:
+    get:
+      summary: Inspect synthetic state for one run
+      tags:
+      - notify
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/notify/{run}/trace:
+    get:
+      summary: Inspect outgoing events and schema versions
+      tags:
+      - notify
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/sim/{run}/state:
+    get:
+      summary: Inspect synthetic state for one run
+      tags:
+      - sim
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/sim/{run}/trace:
+    get:
+      summary: Inspect outgoing events and schema versions
+      tags:
+      - sim
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/exam/{run}/card:
+    get:
+      summary: Fetch C0001 PDF
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/exam/{run}/audit:
+    get:
+      summary: Verify all active PDF signatures and stored file digests
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/exam/{run}/killed:
+    get:
+      summary: Check PDF and scoring worker fault markers
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/exam/{run}/crash:
+    post:
+      summary: Arm worker at completion index, cards or score
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                worker:
+                  type: string
+                index:
+                  type: integer
+            example:
+              worker: cards
+              index: 15
+  /api/results/{run}/me:
+    get:
+      summary: Get published score for C0001
+      tags:
+      - results
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+  /api/intake/{run}/start:
+    post:
+      summary: Intake / start
+      tags:
+      - intake
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                n:
+                  type: integer
+                seed:
+                  type: integer
+                name:
+                  type: string
+                prefs:
+                  type: array
+                  items:
+                    type: integer
+                    minimum: 0
+                    maximum: 2
+                  minItems: 3
+                  maxItems: 3
+                  uniqueItems: true
+                dob:
+                  type: string
+                  format: date
+                ground:
+                  type: boolean
+                scribe:
+                  type: boolean
+            example:
+              n: 30
+              seed: 42
+              name: Asha Rao
+              prefs:
+              - 0
+              - 1
+              - 2
+              dob: '2001-04-01'
+              ground: true
+              scribe: false
+  /api/intake/{run}/pay:
+    post:
+      summary: Intake / pay
+      tags:
+      - intake
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                timeout:
+                  type: boolean
+            example:
+              id: C0001
+              timeout: true
+  /api/intake/{run}/callback:
+    post:
+      summary: Intake / callback
+      tags:
+      - intake
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+            example:
+              id: C0001
+  /api/intake/{run}/object:
+    post:
+      summary: Intake / object
+      tags:
+      - intake
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                q:
+                  type: integer
+            example:
+              id: C0001
+              q: 12
+  /api/intake/{run}/uphold:
+    post:
+      summary: Intake / uphold
+      tags:
+      - intake
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                q:
+                  type: integer
+            example:
+              id: C0001
+              q: 12
+  /api/exam/{run}/allocate:
+    post:
+      summary: Exam / allocate
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+            example: {}
+  /api/exam/{run}/cancel:
+    post:
+      summary: Exam / cancel
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                hall:
+                  type: string
+            example:
+              hall: H1
+  /api/exam/{run}/photo:
+    post:
+      summary: Exam / photo
+      tags:
+      - exam
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                photo:
+                  type: string
+            example:
+              id: C0001
+              photo: base64 JPEG or PNG
+  /api/grading/{run}/attendance:
+    post:
+      summary: Grading / attendance
+      tags:
+      - grading
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                seq:
+                  type: integer
+                present:
+                  type: boolean
+            example:
+              id: C0001
+              seq: 2
+              present: false
+  /api/grading/{run}/part:
+    post:
+      summary: Grading / part
+      tags:
+      - grading
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                batch:
+                  type: string
+                index:
+                  type: integer
+                total:
+                  type: integer
+                content:
+                  type: string
+            example:
+              batch: hub1
+              index: 0
+              total: 1
+              content: '[{"id":"C0001","answers":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}]'
+  /api/grading/{run}/finish:
+    post:
+      summary: Grading / finish
+      tags:
+      - grading
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                batch:
+                  type: string
+            example:
+              batch: hub1
+  /api/grading/{run}/resolve:
+    post:
+      summary: Grading / resolve
+      tags:
+      - grading
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                answers:
+                  type: string
+            example:
+              id: C0001
+              answers: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  /api/grading/{run}/key:
+    post:
+      summary: Grading / key
+      tags:
+      - grading
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                v:
+                  type: integer
+            example:
+              v: 1
+  /api/results/{run}/publish:
+    post:
+      summary: Results / publish
+      tags:
+      - results
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                at:
+                  type: integer
+                vacancies:
+                  type: integer
+            example:
+              at: 2000
+              vacancies: 5
+  /api/results/{run}/clock:
+    post:
+      summary: Results / clock
+      tags:
+      - results
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                now:
+                  type: integer
+            example:
+              now: 1000
+  /api/results/{run}/tick:
+    post:
+      summary: Results / tick
+      tags:
+      - results
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+            example: {}
+  /api/results/{run}/correct:
+    post:
+      summary: Results / correct
+      tags:
+      - results
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shift:
+                  type: integer
+                reason:
+                  type: string
+                offset:
+                  type: integer
+            example:
+              shift: 1
+              reason: Correction fixture
+              offset: -5
+  /api/results/{run}/rebuild:
+    post:
+      summary: Results / rebuild
+      tags:
+      - results
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+            example: {}
+  /api/notify/{run}/retry:
+    post:
+      summary: Notify / retry
+      tags:
+      - notify
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+            example: {}
+  /api/sim/{run}/advance:
+    post:
+      summary: Sim / advance
+      tags:
+      - sim
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ms:
+                  type: integer
+            example:
+              ms: 3600000
+  /api/sim/{run}/configure:
+    post:
+      summary: Sim / configure
+      tags:
+      - sim
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                drop:
+                  type: integer
+                offline:
+                  type: boolean
+            example:
+              drop: 2
+              offline: false
+  /api/sim/{run}/send:
+    post:
+      summary: Sim / send
+      tags:
+      - sim
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ref:
+                  type: string
+                channel:
+                  type: string
+            example:
+              ref: delivery1
+              channel: sms
+  /api/sim/{run}/charge:
+    post:
+      summary: Sim / charge
+      tags:
+      - sim
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reference:
+                  type: string
+                amount:
+                  type: integer
+            example:
+              reference: fee:C0001
+              amount: 50000
+  /api/sim/{run}/refund:
+    post:
+      summary: Sim / refund
+      tags:
+      - sim
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reference:
+                  type: string
+                amount:
+                  type: integer
+            example:
+              reference: C0001-12
+              amount: 10000
+  /api/sim/{run}/department:
+    post:
+      summary: Sim / department
+      tags:
+      - sim
+      parameters:
+      - name: run
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9-]{1,64}$
+        example: demo
+      responses:
+        '200':
+          description: Accepted or fetched. Worker completion must be checked separately.
+        '403':
+          description: Operator token required or candidate not authorised
+        '409':
+          description: Precondition, incomplete work, invalid data or pending card
+        '423':
+          description: Result sealed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payload:
+                  type: object
+                signature:
+                  type: string
+            example:
+              payload:
+                revision: 2
+                reason: Correction
+                selected:
+                - C0001
+              signature: hex HMAC
+  /health:
+    get:
+      summary: Readiness
+      security: []
+      responses:
+        '200':
+          description: Status
+      parameters: []
+  /verify/{token}:
+    get:
+      summary: Validate card token
+      security: []
+      responses:
+        '200':
+          description: Status
+      parameters:
+      - name: token
+        in: path
+        required: true
+        schema:
+          type: string

@@ -1,0 +1,7 @@
+{"concurrency":1,"requests":628,"rps":209,"p50":2.25,"p95":15.14,"p99":28.69,"failures":0}
+{"concurrency":5,"requests":1944,"rps":647,"p50":3.51,"p95":27.92,"p99":67.27,"failures":0}
+{"concurrency":15,"requests":2659,"rps":885,"p50":9.91,"p95":43.61,"p99":146.7,"failures":0}
+{"concurrency":30,"requests":3437,"rps":1139,"p50":17.38,"p95":56.23,"p99":256.49,"failures":0}
+{"concurrency":60,"requests":3987,"rps":1318,"p50":32.51,"p95":100.11,"p99":391.72,"failures":0}
+{"concurrency":120,"requests":4092,"rps":1327,"p50":82.72,"p95":134.1,"p99":501.48,"failures":0}
+{"concurrency":240,"requests":4780,"rps":1525,"p50":128.06,"p95":333.08,"p99":676.82,"failures":0}

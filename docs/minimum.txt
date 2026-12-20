@@ -1,0 +1,9 @@
+{ run: 'run-dbe60c18-2f0b-4c2e-85de-1d0945b3aa3c', seed: 42, n: 30 }
+PASS S01 timeout and duplicate callbacks
+PASS S02 unique accessible seats and deterministic replay
+PASS S04 SIGKILL after upload, all jobs recovered
+PASS All 30 PDF objects match their committed digests
+PASS S07 partial resume and duplicate manifest
+PASS S10 three changes, one drop, deltas and ranked final scores
+PASS Publication gate and candidate isolation
+Journey complete run-dbe60c18-2f0b-4c2e-85de-1d0945b3aa3c

@@ -1,0 +1,20 @@
+{ run: 'run-b1118e25-ceae-4b7f-98cc-208b6c8f9995', seed: 73, n: 30 }
+PASS S01 timeout and duplicate callbacks
+PASS S09 single refund
+PASS S02 unique accessible seats and deterministic replay
+PASS S06 concurrent PDF requests during generation
+PASS S04 SIGKILL after upload, all jobs recovered
+PASS All 30 PDF objects match their committed digests
+PASS S05 card replacement and QR revocation
+PASS S03 relocation and preservation of unaffected seats
+PASS S08/16 unreadable row isolated and reviewed
+PASS S07 partial resume and duplicate manifest
+PASS S15 out of order attendance
+PASS S11 SIGKILL during scoring
+PASS S10 three changes, one drop, deltas and ranked final scores
+PASS S17 mixed Mark envelopes
+PASS Publication gate and candidate isolation
+PASS S18 deterministic re-ranking
+PASS S13 simulated SMS loss and fallback
+PASS S14 correction history and signed department retry
+Journey complete run-b1118e25-ceae-4b7f-98cc-208b6c8f9995

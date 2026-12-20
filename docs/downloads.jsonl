@@ -1,0 +1,4 @@
+{"concurrency":1,"requests":190,"rps":63,"p50":12.3,"p95":37.36,"p99":88.65,"failures":0}
+{"concurrency":5,"requests":1011,"rps":337,"p50":10.48,"p95":36.65,"p99":55.64,"failures":0}
+{"concurrency":15,"requests":1369,"rps":450,"p50":21.34,"p95":77.64,"p99":316.79,"failures":0}
+{"concurrency":30,"requests":1744,"rps":572,"p50":32.14,"p95":129.52,"p99":384.91,"failures":0}
